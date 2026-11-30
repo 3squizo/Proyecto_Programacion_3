@@ -1,10 +1,5 @@
 package Implement;
-
-
-
-// Arbol binario normal (sin orden) de tipos de evento.
-// Los nodos internos son grupos de tipos y las hojas son los tipos concretos
-// que usa Evento.getTipo() (Academico, Comercial, Cultural, Deportivo).
+// Tipo de evento: Académico, comercial, cultural, deportivo
 public class AB_NormalTipo extends ArbolTipo {
 
     public AB_NormalTipo() {
@@ -25,7 +20,6 @@ public class AB_NormalTipo extends ArbolTipo {
         return true;
     }
 
-    // ---------- RECORRIDOS ----------
     public void preorden(NodoTipo R) {
         if (R != null) {
             R.getTipo().mostrar();
@@ -50,7 +44,6 @@ public class AB_NormalTipo extends ArbolTipo {
         }
     }
 
-    // Por niveles sin usar cola: se muestra nivel por nivel de forma recursiva
     public void niveles(NodoTipo R) {
         int h = altura(R);
         for (int i = 1; i <= h; i++) {
@@ -71,7 +64,6 @@ public class AB_NormalTipo extends ArbolTipo {
         }
     }
 
-    // ---------- CONSULTAS ----------
     public int nroNodos(NodoTipo R) {
         if (R == null) {
             return 0;
@@ -110,7 +102,6 @@ public class AB_NormalTipo extends ArbolTipo {
         return nroHojas(R.getIzq()) + nroHojas(R.getDer());
     }
 
-    // Busca un tipo por nombre. Devuelve el nodo o null si no existe
     public NodoTipo buscar(NodoTipo R, String nombre) {
         if (R == null) {
             return null;
@@ -125,8 +116,6 @@ public class AB_NormalTipo extends ArbolTipo {
         return buscar(R.getDer(), nombre);
     }
 
-    // Total de eventos de un nodo y de todos sus descendientes
-    // (para un grupo, es la suma de los tipos que contiene)
     public int nroEventos(NodoTipo R) {
         if (R == null) {
             return 0;
@@ -134,9 +123,6 @@ public class AB_NormalTipo extends ArbolTipo {
         return R.getTipo().getLE().nroNodos() + nroEventos(R.getIzq()) + nroEventos(R.getDer());
     }
 
-    // ---------- CLASIFICACION POR TIPO ----------
-    // Agrega el evento a la lista de su tipo (se guarda la misma referencia
-    // que esta en la lista de programados, no se copia)
     public boolean clasificar(Evento e) {
         NodoTipo n = buscar(raiz, e.getTipo());
         if (n == null || !esHoja(n)) {
@@ -146,7 +132,6 @@ public class AB_NormalTipo extends ArbolTipo {
         return true;
     }
 
-    // Clasifica todos los eventos de una lista doble (ej. programados)
     public void clasificarLista(LD_NormalEvent lista) {
         NodoEvent aux = lista.getE();
         while (aux != null) {
@@ -155,7 +140,6 @@ public class AB_NormalTipo extends ArbolTipo {
         }
     }
 
-    // Muestra el arbol en preorden con sangria; cada hoja lista sus eventos
     public void mostrarPorTipo(NodoTipo R, int nivel) {
         if (R != null) {
             String sangria = "";
