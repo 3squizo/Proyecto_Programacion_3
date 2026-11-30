@@ -16,7 +16,6 @@ public final class AppNetBeans {
                 }
             }
         } catch (Exception ignored) {
-            // Swing conserva su apariencia predeterminada si Nimbus no está disponible.
         }
         SwingUtilities.invokeLater(() -> {
             ServicioGestorEventos servicio = new ServicioGestorEventos(DatosIniciales.crearGestor());
