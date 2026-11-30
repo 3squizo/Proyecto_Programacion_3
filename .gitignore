@@ -1,0 +1,12 @@
+# Compiled output
+build/
+dist/
+
+# NetBeans user-specific metadata
+nbproject/private/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
