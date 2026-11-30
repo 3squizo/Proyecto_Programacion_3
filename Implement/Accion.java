@@ -14,7 +14,7 @@ public class Accion {
     }
 
     public void mostrar() {
-        System.out.println("\nACCION");
+        System.out.println("\n---ACCION---");
         System.out.println("Tipo: " + tipo);
         evento.mostrar();
     }
