@@ -140,7 +140,9 @@ public final class ServicioGestorEventos {
         if (colaElegida < 0) return ResultadoOperacion.error("No hay una cola disponible para nuevas solicitudes.");
         evento.setEstado("Pendiente");
         solicitud.setEstado("Pendiente");
-        gestor.getPendientes().adicionar(colaElegida, solicitud);
+        if (!gestor.getPendientes().adicionar(colaElegida, solicitud)) {
+            return ResultadoOperacion.error("No se pudo añadir la solicitud a la cola seleccionada.");
+        }
         gestor.getHistorial().adi(new Accion("Registro de solicitud", evento));
         reconstruirClasificacion();
         return ResultadoOperacion.exito("Solicitud registrada correctamente.");
@@ -226,6 +228,17 @@ public final class ServicioGestorEventos {
             if (coincide) resultado.add(ambiente);
         }
         return resultado;
+    }
+
+    public int siguienteIdEvento() {
+        int maximo = 0;
+        for (Evento evento : obtenerTodosLosEventos()) {
+            maximo = Math.max(maximo, evento.getId());
+        }
+        for (Accion accion : obtenerHistorialReciente()) {
+            if (accion.getEvento() != null) maximo = Math.max(maximo, accion.getEvento().getId());
+        }
+        return maximo + 1;
     }
 
     public int contarEstado(String estado) {

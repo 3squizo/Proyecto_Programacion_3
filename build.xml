@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Proyecto_Programacion_3" default="build" basedir=".">
+    <description>Gestor de eventos para un centro de convenciones.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

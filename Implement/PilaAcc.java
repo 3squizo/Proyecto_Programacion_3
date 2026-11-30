@@ -22,13 +22,13 @@ public class PilaAcc extends VectorAcc {
         return tope == MAX - 1;
     }
 
-    public void adi(Accion x) {
-        if (!esLlena()) {
-            tope++;
-            V[tope] = x;
-        } else {
-            System.out.println("Pila llena");
+    public boolean adi(Accion x) {
+        if (esLlena() || x == null) {
+            return false;
         }
+        tope++;
+        V[tope] = x;
+        return true;
     }
 
     public Accion eli() {
@@ -47,15 +47,12 @@ public class PilaAcc extends VectorAcc {
         return tope + 1;
     }
 
-    public void llenar(int n) {
-        java.util.Scanner sc = new java.util.Scanner(System.in);
-
-        for (int i = 0; i < n && !esLlena(); i++) {
-            System.out.print("Tipo de accion: ");
-            String tipo = sc.nextLine();
-
-            adi(new Accion(tipo, new Evento()));
+    public boolean llenar(java.util.List<Accion> acciones) {
+        if (acciones == null) return false;
+        for (Accion accion : acciones) {
+            if (!adi(accion)) return false;
         }
+        return true;
     }
 
     public void mostrar() {

@@ -2,8 +2,9 @@
 build/
 dist/
 
-# NetBeans user-specific metadata
+# NetBeans and Gradle local metadata
 nbproject/private/
+.gradle/
 
 # OS/editor files
 .DS_Store

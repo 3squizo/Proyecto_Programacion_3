@@ -1,6 +1,6 @@
 package Implement;
 
-import java.util.Scanner;
+
 
 // Arbol binario normal (sin orden) de tipos de evento.
 // Los nodos internos son grupos de tipos y las hojas son los tipos concretos
@@ -15,23 +15,14 @@ public class AB_NormalTipo extends ArbolTipo {
         return raiz == null;
     }
 
-    // ---------- CREACION (igual que crear() de AB_Normal de la clase) ----------
-    public void crear(NodoTipo R) {
-        Scanner lee = new Scanner(System.in);
-        if (R != null) {
-            System.out.print("Nombre del tipo: ");
-            R.getTipo().setNombre(lee.nextLine());
-            System.out.print("tendra izq? s/n: ");
-            if (lee.nextLine().equals("s")) {
-                R.setIzq(new NodoTipo());
-                crear(R.getIzq());
-            }
-            System.out.print("tendra der? s/n: ");
-            if (lee.nextLine().equals("s")) {
-                R.setDer(new NodoTipo());
-                crear(R.getDer());
-            }
+    public boolean crear(NodoTipo nodo, String nombre, NodoTipo izquierdo, NodoTipo derecho) {
+        if (nodo == null || nombre == null || nombre.trim().isEmpty()) {
+            return false;
         }
+        nodo.getTipo().setNombre(nombre.trim());
+        nodo.setIzq(izquierdo);
+        nodo.setDer(derecho);
+        return true;
     }
 
     // ---------- RECORRIDOS ----------
@@ -149,7 +140,6 @@ public class AB_NormalTipo extends ArbolTipo {
     public boolean clasificar(Evento e) {
         NodoTipo n = buscar(raiz, e.getTipo());
         if (n == null || !esHoja(n)) {
-            System.out.println("Tipo no registrado para el evento " + e.getId() + ": " + e.getTipo());
             return false;
         }
         n.getTipo().getLE().adiFinal(e);

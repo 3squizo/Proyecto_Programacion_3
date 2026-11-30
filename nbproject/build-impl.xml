@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Proyecto_Programacion_3-impl" basedir="..">
+    <property file="nbproject/project.properties"/>
+
+    <target name="-init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${build.test.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="-init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" encoding="${source.encoding}"
+               source="${javac.source}" target="${javac.target}" includeantruntime="false"
+               debug="true" includes="Implement/**/*.java"/>
+    </target>
+
+    <target name="test-compile" depends="compile">
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}" encoding="${source.encoding}"
+               source="${javac.source}" target="${javac.target}" includeantruntime="false"
+               debug="true">
+            <classpath><pathelement location="${build.classes.dir}"/></classpath>
+        </javac>
+    </target>
+
+    <target name="test" depends="test-compile">
+        <java classname="Implement.PruebaReglasEvento" fork="true" failonerror="true">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+                <pathelement location="${build.test.classes.dir}"/>
+            </classpath>
+        </java>
+        <java classname="Implement.PruebaServicioGestorEventos" fork="true" failonerror="true">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+                <pathelement location="${build.test.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath><pathelement location="${build.classes.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest><attribute name="Main-Class" value="${main.class}"/></manifest>
+        </jar>
+    </target>
+
+    <target name="build" depends="jar"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>

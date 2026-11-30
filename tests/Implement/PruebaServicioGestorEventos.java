@@ -9,6 +9,9 @@ public final class PruebaServicioGestorEventos {
         testAprobacionTrasLiberarAmbiente();
         testFinalizacionAutomaticaRegistraHistorial();
         testBusquedaCircularFiltraCapacidadYCaracteristicas();
+        testIdentificadorNoSeReutilizaTrasRechazo();
+        testDatosInicialesYFinalizacionVencida();
+        testColeccionesDevuelvenResultadoSinPedirConsola();
         System.out.println("Pruebas de servicio de eventos: OK");
     }
 
@@ -41,10 +44,17 @@ public final class PruebaServicioGestorEventos {
 
     private static void testFinalizacionAutomaticaRegistraHistorial() {
         GestorEventos gestor = gestorVacio();
-        agregarProgramado(gestor, evento(1, "Evento vencido", "05/12/2026", "09:00", "10:00", "Programado"));
+        Evento vencido = evento(1, "Evento vencido", "05/12/2026", "09:00", "10:00", "Programado");
+        Actividad primera = vencido.getLA().getA().getAc();
+        vencido.getLA().adiFinal(new Actividad("Cierre", "Última actividad", "05/12/2026", "11:00", "12:00",
+                primera.getAmbiente(), primera.getResponsable()));
+        agregarProgramado(gestor, vencido);
         ServicioGestorEventos servicio = new ServicioGestorEventos(gestor);
 
-        List<Evento> finalizados = servicio.actualizarEstados(LocalDateTime.of(2026, 12, 5, 10, 0));
+        List<Evento> antesDelFin = servicio.actualizarEstados(LocalDateTime.of(2026, 12, 5, 10, 30));
+        assert antesDelFin.isEmpty();
+        assert "Programado".equals(vencido.getEstado());
+        List<Evento> finalizados = servicio.actualizarEstados(LocalDateTime.of(2026, 12, 5, 12, 0));
 
         assert finalizados.size() == 1;
         assert "Finalizado".equals(finalizados.get(0).getEstado());
@@ -60,6 +70,39 @@ public final class PruebaServicioGestorEventos {
 
         assert resultado.size() == 1;
         assert "Auditorio".equals(resultado.get(0).getNombre());
+    }
+
+    private static void testIdentificadorNoSeReutilizaTrasRechazo() {
+        GestorEventos gestor = gestorVacio();
+        Evento rechazado = evento(7, "Evento rechazado", "05/12/2026", "13:00", "14:00", "Pendiente");
+        gestor.getHistorial().adi(new Accion("Solicitud rechazada", rechazado));
+
+        assert new ServicioGestorEventos(gestor).siguienteIdEvento() == 8;
+    }
+
+    private static void testDatosInicialesYFinalizacionVencida() {
+        ServicioGestorEventos servicio = new ServicioGestorEventos(DatosIniciales.crearGestor());
+        assert servicio.obtenerAmbientes().size() == 3;
+        assert servicio.obtenerResponsables().size() == 3;
+        assert servicio.obtenerSolicitudesPendientes().size() == 2;
+        assert servicio.siguienteIdEvento() == 6;
+
+        List<Evento> finalizados = servicio.actualizarEstados(LocalDateTime.of(2026, 11, 30, 12, 0));
+
+        assert finalizados.size() == 1;
+        assert "Finalizado".equals(finalizados.get(0).getEstado());
+        assert servicio.contarEstado("Programado") == 2;
+    }
+
+    private static void testColeccionesDevuelvenResultadoSinPedirConsola() {
+        ColaSSoli cola = new ColaSSoli(3);
+        assert cola.adi(new Solicitud());
+        assert cola.adi(new Solicitud());
+        assert !cola.adi(new Solicitud());
+
+        PilaAcc pila = new PilaAcc(1);
+        assert pila.adi(new Accion("Prueba", new Evento()));
+        assert !pila.adi(new Accion("Extra", new Evento()));
     }
 
     private static GestorEventos gestorVacio() {
