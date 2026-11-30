@@ -1,6 +1,5 @@
 package Implement;
 
-
 public class Accion {
     private String tipo;
     private Evento evento;
@@ -15,7 +14,7 @@ public class Accion {
     }
 
     public void mostrar() {
-        System.out.println("\n--- ACCION ---");
+        System.out.println("\nACCION");
         System.out.println("Tipo: " + tipo);
         evento.mostrar();
     }
