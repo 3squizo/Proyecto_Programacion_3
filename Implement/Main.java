@@ -76,6 +76,23 @@ public class Main {
 		G.getHistorial().adi(acC);
 		G.getHistorial().adi(acD);
 
+		// ARBOL DE TIPOS (hojas = tipos reales de Evento.getTipo())
+		AB_NormalTipo T = G.getTipos();
+		NodoTipo raiz = new NodoTipo(new TipoEvento("Eventos"));
+		NodoTipo inst = new NodoTipo(new TipoEvento("Institucional"));
+		NodoTipo comu = new NodoTipo(new TipoEvento("Comunitario"));
+		inst.setIzq(new NodoTipo(new TipoEvento("Academico")));
+		inst.setDer(new NodoTipo(new TipoEvento("Comercial")));
+		comu.setIzq(new NodoTipo(new TipoEvento("Cultural")));
+		comu.setDer(new NodoTipo(new TipoEvento("Deportivo")));
+		raiz.setIzq(inst);
+		raiz.setDer(comu);
+		T.setRaiz(raiz);
+		// Se clasifican los eventos ya creados (programados y los de solicitudes pendientes)
+		T.clasificarLista(G.getProgramados());
+		T.clasificar(e3);
+		T.clasificar(e4);
+
 		// ESTRUCTURAS
 		System.out.println("\tPRUEBA DEL SISTEMA");
 
@@ -102,7 +119,20 @@ public class Main {
 		System.out.println("Cantidad: " + G.getHistorial().nroElem());
 		G.getHistorial().mostrar();
 
-		System.out.println("\n7. GESTOR COMPLETO");
+		System.out.println("\n7. ARBOL DE TIPOS");
+		System.out.println("Nodos: " + T.nroNodos(T.getRaiz()) + ", hojas: " + T.nroHojas(T.getRaiz()) + ", altura: " + T.altura(T.getRaiz()));
+		System.out.println("\nPreorden:");
+		T.preorden(T.getRaiz());
+		System.out.println("\nInorden:");
+		T.inorden(T.getRaiz());
+		System.out.println("\nPostorden:");
+		T.postorden(T.getRaiz());
+		System.out.println("\nPor niveles:");
+		T.niveles(T.getRaiz());
+		System.out.println("\nHojas (tipos concretos):");
+		T.hojas(T.getRaiz());
+
+		System.out.println("\n8. GESTOR COMPLETO");
 		G.mostrar();
 
 		// PROBLEMAS LOGICOS
@@ -124,6 +154,11 @@ public class Main {
 		buscarAmbientes(G.getAmbientes(), 200, "proyector");
 		buscarAmbientes(G.getAmbientes(), 100, "mesas", "sillas");
 		buscarAmbientes(G.getAmbientes(), 400, "audio");
+
+		System.out.println("\n===== PROBLEMA 6: EVENTOS POR TIPO =====");
+		T.mostrar();
+		buscarTipo(T, "Cultural");
+		buscarTipo(T, "Musical");
 
 		System.out.println("\n===== RESULTADO FINAL =====");
 		System.out.println("\nEVENTOS PROGRAMADOS");
@@ -333,5 +368,16 @@ public class Main {
 			}
 		}
 		return true;
+	}
+
+	// PROBLEMA 6: consulta de eventos de un tipo usando el arbol
+	public static void buscarTipo(AB_NormalTipo T, String nombre) {
+		System.out.println("\nBusqueda del tipo: " + nombre);
+		NodoTipo n = T.buscar(T.getRaiz(), nombre);
+		if (n == null) {
+			System.out.println("El tipo no existe en el arbol");
+			return;
+		}
+		n.getTipo().mostrarEventos();
 	}
 }
