@@ -26,8 +26,7 @@ public final class ReglasEvento {
         return inicio != null && fin != null && fin.isAfter(inicio);
     }
 
-    public static boolean seTraslapan(LocalTime inicioA, LocalTime finA,
-                                      LocalTime inicioB, LocalTime finB) {
+    public static boolean seTraslapan(LocalTime inicioA, LocalTime finA, LocalTime inicioB, LocalTime finB) {
         if (!horasValidas(inicioA, finA) || !horasValidas(inicioB, finB)) {
             return false;
         }
