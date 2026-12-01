@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-/** Lógica de negocio del gestor, desacoplada de las ventanas Swing. */
 public final class ServicioGestorEventos {
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu");
     private final GestorEventos gestor;
@@ -127,36 +126,34 @@ public final class ServicioGestorEventos {
 
     public ResultadoOperacion registrarSolicitud(Solicitud solicitud) {
         if (solicitud == null || solicitud.getE() == null) {
-            return ResultadoOperacion.error("La solicitud no contiene un evento.");
+            return ResultadoOperacion.error("La solicitud no contiene un evento");
         }
         Evento evento = solicitud.getE();
         String validacion = validarEvento(evento, solicitud.getSolicitante());
         if (validacion != null) return ResultadoOperacion.error(validacion);
         if (gestor.getTipos().buscar(gestor.getTipos().getRaiz(), evento.getTipo()) == null) {
-            return ResultadoOperacion.error("El tipo seleccionado no está registrado en el árbol de tipos.");
+            return ResultadoOperacion.error("El tipo seleccionado no está registrado en el árbol de tipos");
         }
         if (gestor.getPendientes().getN() == 0) gestor.getPendientes().llenar(1);
         int colaElegida = colaMenosCargada();
-        if (colaElegida < 0) return ResultadoOperacion.error("No hay una cola disponible para nuevas solicitudes.");
+        if (colaElegida < 0) return ResultadoOperacion.error("No hay una cola disponible para nuevas solicitudes");
         evento.setEstado("Pendiente");
         solicitud.setEstado("Pendiente");
         if (!gestor.getPendientes().adicionar(colaElegida, solicitud)) {
-            return ResultadoOperacion.error("No se pudo añadir la solicitud a la cola seleccionada.");
+            return ResultadoOperacion.error("No se pudo añadir la solicitud a la cola seleccionada");
         }
         gestor.getHistorial().adi(new Accion("Registro de solicitud", evento));
         reconstruirClasificacion();
-        return ResultadoOperacion.exito("Solicitud registrada correctamente.");
+        return ResultadoOperacion.exito("Solicitud registrada correctamente");
     }
 
     public ResultadoOperacion aprobarSolicitud(int idSolicitud) {
         Solicitud solicitud = buscarSolicitud(idSolicitud);
-        if (solicitud == null) return ResultadoOperacion.error("No se encontró la solicitud pendiente.");
+        if (solicitud == null) return ResultadoOperacion.error("No se encontró la solicitud pendiente");
         Evento evento = solicitud.getE();
         Conflicto conflicto = encontrarConflicto(evento);
         if (conflicto != null) {
-            return ResultadoOperacion.error("No se puede aprobar: el ambiente «" + conflicto.ambiente
-                    + "» se cruza con «" + conflicto.evento.getNombre() + "» el " + conflicto.fecha
-                    + " (" + conflicto.horaInicio + "–" + conflicto.horaFin + ").");
+            return ResultadoOperacion.error("No se puede aprobar: el ambiente " + conflicto.ambiente + " se cruza con " + conflicto.evento.getNombre() + " el " + conflicto.fecha + " (" + conflicto.horaInicio + "–" + conflicto.horaFin + ")");
         }
         eliminarSolicitud(idSolicitud);
         evento.setEstado("Programado");
@@ -169,12 +166,12 @@ public final class ServicioGestorEventos {
 
     public ResultadoOperacion rechazarSolicitud(int idSolicitud) {
         Solicitud solicitud = buscarSolicitud(idSolicitud);
-        if (solicitud == null) return ResultadoOperacion.error("No se encontró la solicitud pendiente.");
+        if (solicitud == null) return ResultadoOperacion.error("No se encontró la solicitud pendiente");
         eliminarSolicitud(idSolicitud);
         solicitud.setEstado("Rechazado");
         gestor.getHistorial().adi(new Accion("Solicitud rechazada", solicitud.getE()));
         reconstruirClasificacion();
-        return ResultadoOperacion.exito("Solicitud rechazada.");
+        return ResultadoOperacion.exito("Solicitud rechazada");
     }
 
     public List<Evento> actualizarEstados(LocalDateTime ahora) {
@@ -203,10 +200,10 @@ public final class ServicioGestorEventos {
                 evento.setEstado("Cancelado");
                 gestor.getHistorial().adi(new Accion("Cancelación de evento", evento));
                 reconstruirClasificacion();
-                return ResultadoOperacion.exito("Evento cancelado; sus ambientes quedan disponibles para nuevas reservas.");
+                return ResultadoOperacion.exito("Evento cancelado; sus ambientes quedan disponibles para nuevas reservas");
             }
         }
-        return ResultadoOperacion.error("No se encontró un evento programado con ese identificador.");
+        return ResultadoOperacion.error("No se encontró un evento programado con ese identificador");
     }
 
     public List<Ambiente> buscarAmbientes(int capacidadMinima, String... caracteristicas) {
@@ -219,8 +216,7 @@ public final class ServicioGestorEventos {
                     ? "" : ambiente.getCaracteristicas().toLowerCase(Locale.ROOT);
             boolean coincide = true;
             for (String requisito : requisitos) {
-                if (requisito != null && !requisito.trim().isEmpty()
-                        && !descripcion.contains(requisito.trim().toLowerCase(Locale.ROOT))) {
+                if (requisito != null && !requisito.trim().isEmpty() && !descripcion.contains(requisito.trim().toLowerCase(Locale.ROOT))) {
                     coincide = false;
                     break;
                 }
@@ -251,26 +247,26 @@ public final class ServicioGestorEventos {
 
     private String validarEvento(Evento evento, String solicitante) {
         if (!ReglasEvento.camposCompletos(solicitante, evento.getNombre(), evento.getTipo(), evento.getDescripcion())) {
-            return "Completa todos los campos obligatorios del evento y del solicitante.";
+            return "Completa todos los campos obligatorios del evento y del solicitante";
         }
         List<Actividad> actividades = actividades(evento);
-        if (actividades.isEmpty()) return "Agrega al menos una actividad al evento.";
+        if (actividades.isEmpty()) return "Agrega al menos una actividad al evento";
         for (Actividad actividad : actividades) {
             if (actividad == null || !ReglasEvento.camposCompletos(actividad.getNombre(), actividad.getDescripcion())) {
-                return "Cada actividad debe tener nombre y descripción.";
+                return "Cada actividad debe tener nombre y descripción";
             }
             if (actividad.getAmbiente() == null || actividad.getResponsable() == null) {
-                return "Selecciona un ambiente y un responsable para cada actividad.";
+                return "Selecciona un ambiente y un responsable para cada actividad";
             }
             try {
                 LocalDate.parse(actividad.getHorario().getFecha(), FORMATO_FECHA);
                 LocalTime inicio = LocalTime.parse(actividad.getHorario().getHoraInicio());
                 LocalTime fin = LocalTime.parse(actividad.getHorario().getHoraFin());
                 if (!ReglasEvento.horasValidas(inicio, fin)) {
-                    return "La hora final de cada actividad debe ser posterior a la hora inicial.";
+                    return "La hora final de cada actividad debe ser posterior a la hora inicial";
                 }
             } catch (DateTimeParseException | NullPointerException ex) {
-                return "Revisa la fecha (dd/MM/aaaa) y las horas (HH:mm) de las actividades.";
+                return "Revisa la fecha (dd/MM/aaaa) y las horas (HH:mm) de las actividades";
             }
         }
         return null;
@@ -334,16 +330,12 @@ public final class ServicioGestorEventos {
     }
 
     private boolean actividadesSeCruzan(Actividad a, Actividad b) {
-        if (a.getAmbiente() == null || b.getAmbiente() == null
-                || a.getAmbiente().getId() != b.getAmbiente().getId()) return false;
+        if (a.getAmbiente() == null || b.getAmbiente() == null || a.getAmbiente().getId() != b.getAmbiente().getId()) return false;
         try {
             LocalDate fechaA = LocalDate.parse(a.getHorario().getFecha(), FORMATO_FECHA);
             LocalDate fechaB = LocalDate.parse(b.getHorario().getFecha(), FORMATO_FECHA);
             if (!fechaA.equals(fechaB)) return false;
-            return ReglasEvento.seTraslapan(LocalTime.parse(a.getHorario().getHoraInicio()),
-                    LocalTime.parse(a.getHorario().getHoraFin()),
-                    LocalTime.parse(b.getHorario().getHoraInicio()),
-                    LocalTime.parse(b.getHorario().getHoraFin()));
+            return ReglasEvento.seTraslapan(LocalTime.parse(a.getHorario().getHoraInicio()), LocalTime.parse(a.getHorario().getHoraFin()), LocalTime.parse(b.getHorario().getHoraInicio()), LocalTime.parse(b.getHorario().getHoraFin()));
         } catch (DateTimeParseException | NullPointerException ex) {
             return false;
         }
@@ -364,7 +356,6 @@ public final class ServicioGestorEventos {
                 LocalDateTime fin = LocalDateTime.of(fecha, hora);
                 if (masTarde == null || fin.isAfter(masTarde)) masTarde = fin;
             } catch (DateTimeParseException | NullPointerException ex) {
-                // Una actividad inválida no debe finalizar automáticamente el evento.
                 return null;
             }
         }
