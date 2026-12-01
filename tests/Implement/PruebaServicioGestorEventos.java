@@ -46,8 +46,7 @@ public final class PruebaServicioGestorEventos {
         GestorEventos gestor = gestorVacio();
         Evento vencido = evento(1, "Evento vencido", "05/12/2026", "09:00", "10:00", "Programado");
         Actividad primera = vencido.getLA().getA().getAc();
-        vencido.getLA().adiFinal(new Actividad("Cierre", "Última actividad", "05/12/2026", "11:00", "12:00",
-                primera.getAmbiente(), primera.getResponsable()));
+        vencido.getLA().adiFinal(new Actividad("Cierre", "Última actividad", "05/12/2026", "11:00", "12:00", primera.getAmbiente(), primera.getResponsable()));
         agregarProgramado(gestor, vencido);
         ServicioGestorEventos servicio = new ServicioGestorEventos(gestor);
 
