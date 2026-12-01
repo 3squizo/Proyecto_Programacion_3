@@ -121,7 +121,7 @@ public class LS_CircularAmb extends ListaSimpleAmb {
 
         do {
             aux.getAm().mostrar();
-            System.out.println("----------------");
+            System.out.println("\n");
             aux = aux.getSig();
         } while (aux != A);
     }
