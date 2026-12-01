@@ -210,8 +210,7 @@ public final class VentanaPrincipal extends JFrame {
     private JPanel panelBlanco(String titulo) {
         JPanel panel = new JPanel(new BorderLayout(0, 12));
         panel.setBackground(WHITE);
-        panel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(225, 227, 232)), new EmptyBorder(18, 20, 18, 20)));
+        panel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(225, 227, 232)), new EmptyBorder(18, 20, 18, 20)));
         if (titulo != null && !titulo.isBlank()) {
             JLabel encabezado = new JLabel(titulo);
             encabezado.setFont(new Font("SansSerif", Font.BOLD, 16));
@@ -238,7 +237,7 @@ public final class VentanaPrincipal extends JFrame {
         inicioTable.getColumnModel().getColumn(3).setCellRenderer(new RenderizadorEstado());
         tablaPanel.add(new JScrollPane(inicioTable), BorderLayout.CENTER);
         cuerpo.add(tablaPanel, BorderLayout.CENTER);
-        return pagina("Inicio", "Resumen del centro y estado actual de los eventos.", cuerpo);
+        return pagina("Inicio", "Resumen del centro y estado actual de los eventos", cuerpo);
     }
 
     private JPanel tarjetaMetrica(String titulo, String valor, Color color, int indice) {
@@ -297,7 +296,7 @@ public final class VentanaPrincipal extends JFrame {
         pie.setOpaque(false);
         pie.add(botonPrincipal("Registrar solicitud", e -> registrarNuevaSolicitud()));
         cuerpo.add(pie, BorderLayout.SOUTH);
-        return pagina("Nueva solicitud", "Registra un evento y sus actividades antes de enviarlo a revisión.", cuerpo);
+        return pagina("Nueva solicitud", "Registra un evento y sus actividades antes de enviarlo a revisión", cuerpo);
     }
 
     private JPanel crearPaginaPendientes() {
@@ -328,7 +327,7 @@ public final class VentanaPrincipal extends JFrame {
         abajo.add(acciones, BorderLayout.EAST);
         panel.add(abajo, BorderLayout.SOUTH);
         cuerpo.add(panel, BorderLayout.CENTER);
-        return pagina("Pendientes", "Revisa las solicitudes por orden de llegada y valida los conflictos antes de aprobar.", cuerpo);
+        return pagina("Pendientes", "Revisa las solicitudes por orden de llegada y valida los conflictos antes de aprobar", cuerpo);
     }
 
     private JPanel crearPaginaProgramacion() {
@@ -352,7 +351,7 @@ public final class VentanaPrincipal extends JFrame {
         navegacion.add(cancelar);
         cuerpo.add(detalle, BorderLayout.CENTER);
         cuerpo.add(navegacion, BorderLayout.SOUTH);
-        return pagina("Programación", "Consulta los eventos aprobados y navega por sus actividades.", cuerpo);
+        return pagina("Programación", "Consulta los eventos aprobados y navega por sus actividades", cuerpo);
     }
 
     private JPanel crearPaginaAmbientes() {
@@ -375,7 +374,7 @@ public final class VentanaPrincipal extends JFrame {
         ambientesTable = tabla(ambientesModel);
         panel.add(new JScrollPane(ambientesTable), BorderLayout.CENTER);
         cuerpo.add(panel, BorderLayout.CENTER);
-        return pagina("Ambientes", "Filtra la lista circular por capacidad y equipos requeridos.", cuerpo);
+        return pagina("Ambientes", "Filtra la lista circular por capacidad y equipos requeridos", cuerpo);
     }
 
     private JPanel crearPaginaTipos() {
@@ -400,7 +399,7 @@ public final class VentanaPrincipal extends JFrame {
         panelEventos.add(new JScrollPane(tipoEventosTable), BorderLayout.CENTER);
         cuerpo.add(panelArbol, BorderLayout.WEST);
         cuerpo.add(panelEventos, BorderLayout.CENTER);
-        return pagina("Por tipo", "Explora las categorías del árbol y consulta sus eventos.", cuerpo);
+        return pagina("Por tipo", "Explora las categorías del árbol y consulta sus eventos", cuerpo);
     }
 
     private JPanel crearPaginaHistorial() {
@@ -412,7 +411,7 @@ public final class VentanaPrincipal extends JFrame {
         historialTable.getColumnModel().getColumn(3).setCellRenderer(new RenderizadorEstado());
         panel.add(new JScrollPane(historialTable), BorderLayout.CENTER);
         cuerpo.add(panel, BorderLayout.CENTER);
-        return pagina("Historial", "Consulta los cambios de estado, aprobaciones y cancelaciones.", cuerpo);
+        return pagina("Historial", "Consulta los cambios de estado, aprobaciones y cancelaciones", cuerpo);
     }
 
     private JTextField campo(String nombre) {
@@ -526,7 +525,7 @@ public final class VentanaPrincipal extends JFrame {
             pendientesModel.addRow(new Object[]{solicitud.getId(), solicitud.getFechaSolicitud(),
                 solicitud.getSolicitante(), evento.getNombre(), evento.getTipo(), evento.getEstado()});
         }
-        detalleSolicitud.setText("Selecciona una solicitud para ver el detalle de su evento y actividades.");
+        detalleSolicitud.setText("Selecciona una solicitud para ver el detalle de su evento y actividades");
     }
 
     private void refrescarActividadesNueva() {
@@ -545,7 +544,7 @@ public final class VentanaPrincipal extends JFrame {
         List<Evento> eventos = servicio.obtenerEventosProgramados();
         if (eventos.isEmpty()) {
             indiceProgramacion = 0;
-            programacionDetalle.setText("No hay eventos programados actualmente.");
+            programacionDetalle.setText("No hay eventos programados actualmente");
             anteriorButton.setEnabled(false);
             siguienteButton.setEnabled(false);
             limpiar(programacionModel);
@@ -590,7 +589,7 @@ public final class VentanaPrincipal extends JFrame {
                 ? new ElementoTipo(nodo.getTipo().getNombre()) : nodo.getTipo().getNombre());
         if (hoja) {
             for (Evento evento : servicio.obtenerEventosPorTipo(nodo.getTipo().getNombre())) {
-                visual.add(new DefaultMutableTreeNode("#" + evento.getId() + " · " + evento.getNombre() + " · " + evento.getEstado()));
+                visual.add(new DefaultMutableTreeNode("#" + evento.getId() + " - " + evento.getNombre() + " - " + evento.getEstado()));
             }
         } else {
             if (nodo.getIzq() != null) visual.add(crearNodoTipo(nodo.getIzq()));
@@ -617,8 +616,7 @@ public final class VentanaPrincipal extends JFrame {
         int id = Integer.parseInt(pendientesModel.getValueAt(fila, 0).toString());
         for (Solicitud solicitud : servicio.obtenerSolicitudesPendientes()) {
             if (solicitud.getId() == id) {
-                detalleSolicitud.setText(detalleDeEvento(solicitud.getE(), "Solicitante: " + solicitud.getSolicitante()
-                        + "\nRecibida: " + solicitud.getFechaSolicitud()));
+                detalleSolicitud.setText(detalleDeEvento(solicitud.getE(), "Solicitante: " + solicitud.getSolicitante() + "\nRecibida: " + solicitud.getFechaSolicitud()));
                 return;
             }
         }
@@ -629,9 +627,7 @@ public final class VentanaPrincipal extends JFrame {
                 .append(" (").append(evento.getTipo()).append(" — ").append(evento.getEstado()).append(")\n");
         for (Actividad actividad : actividadesDe(evento)) {
             Horario horario = actividad.getHorario();
-            texto.append("• ").append(actividad.getNombre()).append(" | ").append(horario.getFecha())
-                    .append(" ").append(horario.getHoraInicio()).append("–").append(horario.getHoraFin())
-                    .append(" | ").append(actividad.getAmbiente().getNombre()).append("\n");
+            texto.append("• ").append(actividad.getNombre()).append(" | ").append(horario.getFecha()).append(" ").append(horario.getHoraInicio()).append("–").append(horario.getHoraFin()).append(" | ").append(actividad.getAmbiente().getNombre()).append("\n");
         }
         return texto.toString();
     }
@@ -643,8 +639,7 @@ public final class VentanaPrincipal extends JFrame {
             return;
         }
         ResultadoOperacion resultado = servicio.aprobarSolicitud(id);
-        JOptionPane.showMessageDialog(this, resultado.getMensaje(), resultado.isExitoso() ? "Solicitud aprobada" : "No se puede aprobar",
-                resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, resultado.getMensaje(), resultado.isExitoso() ? "Solicitud aprobada" : "No se puede aprobar", resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
         refrescarTodo();
     }
 
@@ -654,8 +649,7 @@ public final class VentanaPrincipal extends JFrame {
             JOptionPane.showMessageDialog(this, "Selecciona una solicitud primero.", "Pendientes", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
-        int confirmar = JOptionPane.showConfirmDialog(this, "¿Rechazar esta solicitud?", "Confirmar rechazo",
-                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirmar = JOptionPane.showConfirmDialog(this, "¿Rechazar esta solicitud?", "Confirmar rechazo", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirmar != JOptionPane.YES_OPTION) return;
         ResultadoOperacion resultado = servicio.rechazarSolicitud(id);
         JOptionPane.showMessageDialog(this, resultado.getMensaje(), "Pendientes", JOptionPane.INFORMATION_MESSAGE);
@@ -671,21 +665,17 @@ public final class VentanaPrincipal extends JFrame {
         List<Evento> eventos = servicio.obtenerEventosProgramados();
         if (eventos.isEmpty()) return;
         Evento seleccionado = eventos.get(Math.max(0, Math.min(indiceProgramacion, eventos.size() - 1)));
-        int confirmar = JOptionPane.showConfirmDialog(this,
-                "¿Cancelar «" + seleccionado.getNombre() + "» y liberar sus ambientes?",
-                "Confirmar cancelación", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirmar = JOptionPane.showConfirmDialog(this, "¿Cancelar «" + seleccionado.getNombre() + "» y liberar sus ambientes?", "Confirmar cancelación", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirmar != JOptionPane.YES_OPTION) return;
         ResultadoOperacion resultado = servicio.cancelarEvento(seleccionado.getId());
-        JOptionPane.showMessageDialog(this, resultado.getMensaje(), "Programación",
-                resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, resultado.getMensaje(), "Programación", resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
         refrescarTodo();
     }
 
     private void buscarAmbientes() {
         int capacidad = ((Number) capacidadMinima.getValue()).intValue();
         String texto = caracteristicasFiltro.getText().trim();
-        String[] requisitos = texto.isEmpty() ? new String[0] : Arrays.stream(texto.split(","))
-                .map(String::trim).filter(s -> !s.isEmpty()).toArray(String[]::new);
+        String[] requisitos = texto.isEmpty() ? new String[0] : Arrays.stream(texto.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toArray(String[]::new);
         List<Ambiente> resultados = servicio.buscarAmbientes(capacidad, requisitos);
         limpiar(ambientesModel);
         for (Ambiente ambiente : resultados) {
@@ -715,12 +705,10 @@ public final class VentanaPrincipal extends JFrame {
         formulario.add(etiquetaCampo("Ambiente")); formulario.add(ambiente);
         formulario.add(etiquetaCampo("Responsable")); formulario.add(responsable);
         if (servicio.obtenerAmbientes().isEmpty() || servicio.obtenerResponsables().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Registra ambientes y responsables antes de crear actividades.",
-                    "Datos incompletos", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Registra ambientes y responsables antes de crear actividades.", "Datos incompletos", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int opcion = JOptionPane.showConfirmDialog(this, formulario, "Agregar actividad", JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE);
+        int opcion = JOptionPane.showConfirmDialog(this, formulario, "Agregar actividad", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (opcion != JOptionPane.OK_OPTION) return;
         if (!ReglasEvento.camposCompletos(nombre.getText(), descripcion.getText(), fecha.getText(), inicio.getText(), fin.getText())) {
             JOptionPane.showMessageDialog(this, "Completa todos los campos de la actividad.", "Validación", JOptionPane.WARNING_MESSAGE);
@@ -731,17 +719,15 @@ public final class VentanaPrincipal extends JFrame {
             LocalTime horaInicio = LocalTime.parse(inicio.getText().trim());
             LocalTime horaFin = LocalTime.parse(fin.getText().trim());
             if (!ReglasEvento.horasValidas(horaInicio, horaFin)) {
-                JOptionPane.showMessageDialog(this, "La hora final debe ser posterior a la hora inicial.", "Validación", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "La hora final debe ser posterior a la hora inicial", "Validación", JOptionPane.WARNING_MESSAGE);
                 return;
             }
         } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Usa fecha dd/MM/aaaa y hora HH:mm (por ejemplo, 05/12/2026 y 09:30).",
+            JOptionPane.showMessageDialog(this, "Usa fecha dd/MM/aaaa y hora HH:mm (por ejemplo, 05/12/2026 y 09:30)",
                     "Formato incorrecto", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        actividadesNuevas.add(new Actividad(nombre.getText().trim(), descripcion.getText().trim(), fecha.getText().trim(),
-                inicio.getText().trim(), fin.getText().trim(), (Ambiente) ambiente.getSelectedItem(),
-                (Responsable) responsable.getSelectedItem()));
+        actividadesNuevas.add(new Actividad(nombre.getText().trim(), descripcion.getText().trim(), fecha.getText().trim(), inicio.getText().trim(), fin.getText().trim(), (Ambiente) ambiente.getSelectedItem(), (Responsable) responsable.getSelectedItem()));
         refrescarActividadesNueva();
     }
 
@@ -755,11 +741,11 @@ public final class VentanaPrincipal extends JFrame {
 
     private void registrarNuevaSolicitud() {
         if (!ReglasEvento.camposCompletos(solicitanteField.getText(), nombreEventoField.getText(), descripcionEventoField.getText())) {
-            JOptionPane.showMessageDialog(this, "Completa solicitante, nombre y descripción del evento.", "Validación", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Completa solicitante, nombre y descripción del evento", "Validación", JOptionPane.WARNING_MESSAGE);
             return;
         }
         if (actividadesNuevas.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Agrega al menos una actividad.", "Validación", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Agrega al menos una actividad", "Validación", JOptionPane.WARNING_MESSAGE);
             return;
         }
         int id = servicio.siguienteIdEvento();
@@ -768,8 +754,7 @@ public final class VentanaPrincipal extends JFrame {
         for (Actividad actividad : actividadesNuevas) evento.getLA().adiFinal(actividad);
         Solicitud solicitud = new Solicitud(id, LocalDate.now().format(FECHA), solicitanteField.getText().trim(), evento, "Pendiente");
         ResultadoOperacion resultado = servicio.registrarSolicitud(solicitud);
-        JOptionPane.showMessageDialog(this, resultado.getMensaje(), "Nueva solicitud",
-                resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, resultado.getMensaje(), "Nueva solicitud", resultado.isExitoso() ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
         if (resultado.isExitoso()) {
             solicitanteField.setText("");
             nombreEventoField.setText("");
@@ -821,8 +806,7 @@ public final class VentanaPrincipal extends JFrame {
 
     private final class RenderizadorEstado extends DefaultTableCellRenderer {
         @Override
-        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected,
-                                                        boolean focus, int row, int column) {
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected, boolean focus, int row, int column) {
             JLabel celda = (JLabel) super.getTableCellRendererComponent(table, value, selected, focus, row, column);
             celda.setHorizontalAlignment(SwingConstants.CENTER);
             celda.setFont(new Font("SansSerif", Font.BOLD, 11));
@@ -841,8 +825,7 @@ public final class VentanaPrincipal extends JFrame {
 
     private final class RenderizadorObjeto extends DefaultListCellRenderer {
         @Override
-        public Component getListCellRendererComponent(javax.swing.JList<?> lista, Object valor, int indice,
-                                                       boolean seleccionado, boolean foco) {
+        public Component getListCellRendererComponent(javax.swing.JList<?> lista, Object valor, int indice, boolean seleccionado, boolean foco) {
             super.getListCellRendererComponent(lista, valor, indice, seleccionado, foco);
             if (valor instanceof Ambiente) setText(((Ambiente) valor).getNombre());
             else if (valor instanceof Responsable) setText(((Responsable) valor).getNombre());
