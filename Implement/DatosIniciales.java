@@ -1,6 +1,5 @@
 package Implement;
 
-/** Datos demostrativos usados al iniciar la aplicación de escritorio. */
 public final class DatosIniciales {
     private DatosIniciales() {
     }
@@ -22,43 +21,29 @@ public final class DatosIniciales {
         gestor.getAmbientes().adiFinal(auditorio);
         gestor.getAmbientes().adiFinal(sala);
 
-        Evento congreso = new Evento(1, "Congreso de Informática", "Academico",
-                "Congreso universitario de tecnología", "Programado");
-        congreso.getLA().adiFinal(new Actividad("Inauguración", "Acto de apertura", "05/12/2026",
-                "08:00", "10:00", salon, coordinador));
-        congreso.getLA().adiFinal(new Actividad("Conferencia", "Exposición principal", "05/12/2026",
-                "10:30", "12:00", auditorio, organizadora));
+        Evento congreso = new Evento(1, "Congreso de Informática", "Academico", "Congreso universitario de tecnología", "Programado");
+        congreso.getLA().adiFinal(new Actividad("Inauguración", "Acto de apertura", "05/12/2026", "08:00", "10:00", salon, coordinador));
+        congreso.getLA().adiFinal(new Actividad("Conferencia", "Exposición principal", "05/12/2026", "10:30", "12:00", auditorio, organizadora));
         gestor.getProgramados().adiFinal(congreso);
 
-        Evento feria = new Evento(2, "Feria Empresarial", "Comercial",
-                "Exposición de empresas locales", "Programado");
-        feria.getLA().adiFinal(new Actividad("Ronda de negocios", "Encuentros empresariales", "06/12/2026",
-                "14:00", "16:00", sala, tecnico));
+        Evento feria = new Evento(2, "Feria Empresarial", "Comercial", "Exposición de empresas locales", "Programado");
+        feria.getLA().adiFinal(new Actividad("Ronda de negocios", "Encuentros empresariales", "06/12/2026", "14:00", "16:00", sala, tecnico));
         gestor.getProgramados().adiFinal(feria);
 
-        Evento seminario = new Evento(3, "Seminario de Seguridad", "Academico",
-                "Seminario sobre seguridad de la información", "Programado");
-        seminario.getLA().adiFinal(new Actividad("Charla principal", "Casos y recomendaciones", "10/11/2026",
-                "09:00", "11:00", auditorio, coordinador));
+        Evento seminario = new Evento(3, "Seminario de Seguridad", "Academico", "Seminario sobre seguridad de la información", "Programado");
+        seminario.getLA().adiFinal(new Actividad("Charla principal", "Casos y recomendaciones", "10/11/2026", "09:00", "11:00", auditorio, coordinador));
         gestor.getProgramados().adiFinal(seminario);
 
-        Evento festival = new Evento(4, "Festival Cultural", "Cultural",
-                "Presentaciones y feria cultural", "Pendiente");
-        festival.getLA().adiFinal(new Actividad("Muestra artística", "Presentación folklórica", "12/12/2026",
-                "18:00", "20:00", salon, organizadora));
-        festival.getLA().adiFinal(new Actividad("Feria de artesanías", "Exposición cultural", "13/12/2026",
-                "10:00", "13:00", sala, tecnico));
+        Evento festival = new Evento(4, "Festival Cultural", "Cultural", "Presentaciones y feria cultural", "Pendiente");
+        festival.getLA().adiFinal(new Actividad("Muestra artística", "Presentación folklórica", "12/12/2026", "18:00", "20:00", salon, organizadora));
+        festival.getLA().adiFinal(new Actividad("Feria de artesanías", "Exposición cultural", "13/12/2026", "10:00", "13:00", sala, tecnico));
 
-        Evento jornada = new Evento(5, "Jornada Deportiva", "Deportivo",
-                "Campeonato interfacultades", "Pendiente");
-        jornada.getLA().adiFinal(new Actividad("Partidos de la jornada", "Campeonato de futsal", "05/12/2026",
-                "09:00", "11:00", salon, tecnico));
+        Evento jornada = new Evento(5, "Jornada Deportiva", "Deportivo", "Campeonato interfacultades", "Pendiente");
+        jornada.getLA().adiFinal(new Actividad("Partidos de la jornada", "Campeonato de futsal", "05/12/2026", "09:00", "11:00", salon, tecnico));
 
         gestor.getPendientes().llenar(2);
-        gestor.getPendientes().adicionar(0,
-                new Solicitud(4, "28/11/2026", "Centro Cultural", festival, "Pendiente"));
-        gestor.getPendientes().adicionar(1,
-                new Solicitud(5, "29/11/2026", "Federación Deportiva", jornada, "Pendiente"));
+        gestor.getPendientes().adicionar(0, new Solicitud(4, "28/11/2026", "Centro Cultural", festival, "Pendiente"));
+        gestor.getPendientes().adicionar(1, new Solicitud(5, "29/11/2026", "Federación Deportiva", jornada, "Pendiente"));
 
         NodoTipo raiz = new NodoTipo(new TipoEvento("Eventos"));
         NodoTipo institucional = new NodoTipo(new TipoEvento("Institucional"));
