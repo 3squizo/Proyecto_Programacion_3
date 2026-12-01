@@ -1,7 +1,5 @@
 package Implement;
 
-// Elemento que guarda cada nodo del arbol (como Persona en el ejemplo de la clase).
-// Un tipo tiene un nombre y la lista de eventos que pertenecen a ese tipo.
 public class TipoEvento {
     private String nombre;
     private LD_NormalEvent LE;
@@ -20,13 +18,12 @@ public class TipoEvento {
         System.out.println("Tipo: " + nombre + " (" + LE.nroNodos() + " eventos)");
     }
 
-    // Muestra el tipo y sus eventos (solo id, nombre y estado)
     public void mostrarEventos() {
         mostrar();
         NodoEvent aux = LE.getE();
         while (aux != null) {
             Evento e = aux.getEv();
-            System.out.println("    - [" + e.getId() + "] " + e.getNombre() + " (" + e.getEstado() + ")");
+            System.out.println(" - " + e.getId() + " - " + e.getNombre() + " (" + e.getEstado() + ")");
             aux = aux.getSig();
         }
     }
