@@ -23,7 +23,6 @@ public class Mc_ColaSSoli {
         if (i < 0 || i >= n || c[i] == null) {
             return 0;
         }
-
         return c[i].nroElem();
     }
 
@@ -35,10 +34,8 @@ public class Mc_ColaSSoli {
         return c[i] != null && c[i].esLlena();
     }
 
-    public void adicionar(int i, Solicitud x) {
-        if (i >= 0 && i < n && c[i] != null) {
-            c[i].adi(x);
-        }
+    public boolean adicionar(int i, Solicitud x) {
+        return i >= 0 && i < n && c[i] != null && c[i].adi(x);
     }
 
     public Solicitud eliminar(int i) {
@@ -49,24 +46,18 @@ public class Mc_ColaSSoli {
         return null;
     }
 
-    public void llenar(int n) {
-        if (n < 0 || n > 100) {
-            System.out.println("Cantidad de colas invalida");
-            return;
-        }
-
+    public boolean llenar(int n) {
+        if (n < 0 || n > 100) return false;
         this.n = n;
-
         for (int i = 0; i < n; i++) {
             c[i] = new ColaSSoli();
         }
+        return true;
     }
 
-    public void llenar(int i, int cantidad) {
-        if (i >= 0 && i < n && c[i] != null) {
-            c[i].llenar(cantidad);
-        }
-    }
+    //public boolean llenar(int i, java.util.List<Solicitud> solicitudes) {
+    //    return i >= 0 && i < n && c[i] != null && c[i].llenar(solicitudes);
+    //}
 
     public void mostrar() {
         for (int i = 0; i < n; i++) {

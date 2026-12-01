@@ -103,7 +103,7 @@ public class LD_NormalEvent extends ListaDobleEvent {
 
         while (aux != null) {
             aux.getEv().mostrar();
-            System.out.println("----------------");
+            System.out.println("\n");
             aux = aux.getSig();
         }
     }

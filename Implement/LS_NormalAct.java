@@ -90,7 +90,7 @@ public class LS_NormalAct extends ListaSimpleAct {
 
         while (aux != null) {
             aux.getAc().mostrar();
-            System.out.println("----------------");
+            System.out.println("\n");
             aux = aux.getSig();
         }
     }

@@ -1,0 +1,172 @@
+package Implement;
+// Tipo de evento: Académico, comercial, cultural, deportivo
+public class AB_NormalTipo extends ArbolTipo {
+
+    public AB_NormalTipo() {
+        super();
+    }
+
+    public boolean esVacia() {
+        return raiz == null;
+    }
+
+    public boolean crear(NodoTipo nodo, String nombre, NodoTipo izquierdo, NodoTipo derecho) {
+        if (nodo == null || nombre == null || nombre.trim().isEmpty()) {
+            return false;
+        }
+        nodo.getTipo().setNombre(nombre.trim());
+        nodo.setIzq(izquierdo);
+        nodo.setDer(derecho);
+        return true;
+    }
+
+    public void preorden(NodoTipo R) {
+        if (R != null) {
+            R.getTipo().mostrar();
+            preorden(R.getIzq());
+            preorden(R.getDer());
+        }
+    }
+
+    public void inorden(NodoTipo R) {
+        if (R != null) {
+            inorden(R.getIzq());
+            R.getTipo().mostrar();
+            inorden(R.getDer());
+        }
+    }
+
+    public void postorden(NodoTipo R) {
+        if (R != null) {
+            postorden(R.getIzq());
+            postorden(R.getDer());
+            R.getTipo().mostrar();
+        }
+    }
+
+    public void niveles(NodoTipo R) {
+        int h = altura(R);
+        for (int i = 1; i <= h; i++) {
+            System.out.println("Nivel " + i + ":");
+            mostrarNivel(R, i);
+        }
+    }
+
+    private void mostrarNivel(NodoTipo R, int nivel) {
+        if (R != null) {
+            if (nivel == 1) {
+                System.out.print("  ");
+                R.getTipo().mostrar();
+            } else {
+                mostrarNivel(R.getIzq(), nivel - 1);
+                mostrarNivel(R.getDer(), nivel - 1);
+            }
+        }
+    }
+
+    public int nroNodos(NodoTipo R) {
+        if (R == null) {
+            return 0;
+        }
+        return 1 + nroNodos(R.getIzq()) + nroNodos(R.getDer());
+    }
+
+    public int altura(NodoTipo R) {
+        if (R == null) {
+            return 0;
+        }
+        return 1 + Math.max(altura(R.getIzq()), altura(R.getDer()));
+    }
+
+    public boolean esHoja(NodoTipo R) {
+        return R != null && R.getIzq() == null && R.getDer() == null;
+    }
+
+    public void hojas(NodoTipo R) {
+        if (R != null) {
+            if (esHoja(R)) {
+                R.getTipo().mostrar();
+            }
+            hojas(R.getIzq());
+            hojas(R.getDer());
+        }
+    }
+
+    public int nroHojas(NodoTipo R) {
+        if (R == null) {
+            return 0;
+        }
+        if (esHoja(R)) {
+            return 1;
+        }
+        return nroHojas(R.getIzq()) + nroHojas(R.getDer());
+    }
+
+    public NodoTipo buscar(NodoTipo R, String nombre) {
+        if (R == null) {
+            return null;
+        }
+        if (R.getTipo().getNombre().equalsIgnoreCase(nombre)) {
+            return R;
+        }
+        NodoTipo enIzq = buscar(R.getIzq(), nombre);
+        if (enIzq != null) {
+            return enIzq;
+        }
+        return buscar(R.getDer(), nombre);
+    }
+
+    public int nroEventos(NodoTipo R) {
+        if (R == null) {
+            return 0;
+        }
+        return R.getTipo().getLE().nroNodos() + nroEventos(R.getIzq()) + nroEventos(R.getDer());
+    }
+
+    public boolean clasificar(Evento e) {
+        NodoTipo n = buscar(raiz, e.getTipo());
+        if (n == null || !esHoja(n)) {
+            return false;
+        }
+        n.getTipo().getLE().adiFinal(e);
+        return true;
+    }
+
+    public void clasificarLista(LD_NormalEvent lista) {
+        NodoEvent aux = lista.getE();
+        while (aux != null) {
+            clasificar(aux.getEv());
+            aux = aux.getSig();
+        }
+    }
+
+    public void mostrarPorTipo(NodoTipo R, int nivel) {
+        if (R != null) {
+            String sangria = "";
+            for (int i = 0; i < nivel; i++) {
+                sangria += "    ";
+            }
+            if (esHoja(R)) {
+                System.out.println(sangria + R.getTipo().getNombre() + " (" + R.getTipo().getLE().nroNodos() + " eventos)");
+                NodoEvent aux = R.getTipo().getLE().getE();
+                while (aux != null) {
+                    Evento e = aux.getEv();
+                    System.out.println(sangria + "    - [" + e.getId() + "] " + e.getNombre() + " (" + e.getEstado() + ")");
+                    aux = aux.getSig();
+                }
+            } else {
+                System.out.println(sangria + R.getTipo().getNombre() + " [grupo: " + nroEventos(R) + " eventos]");
+            }
+            mostrarPorTipo(R.getIzq(), nivel + 1);
+            mostrarPorTipo(R.getDer(), nivel + 1);
+        }
+    }
+
+    public void mostrar() {
+        if (esVacia()) {
+            System.out.println("No existen tipos registrados");
+            return;
+        }
+        mostrarPorTipo(raiz, 0);
+    }
+}

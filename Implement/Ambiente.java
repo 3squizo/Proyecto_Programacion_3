@@ -10,8 +10,7 @@ public class Ambiente {
     public Ambiente() {
     }
 
-    public Ambiente(int id, String nombre,
-                    int capacidad, String caracteristicas) {
+    public Ambiente(int id, String nombre, int capacidad, String caracteristicas) {
         this.id = id;
         this.nombre = nombre;
         this.capacidad = capacidad;

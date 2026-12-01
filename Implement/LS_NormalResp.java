@@ -85,7 +85,7 @@ public class LS_NormalResp extends ListaSimpleResp {
 
         while (aux != null) {
             aux.getRe().mostrar();
-            System.out.println("----------------");
+            System.out.println("\n");
             aux = aux.getSig();
         }
     }
