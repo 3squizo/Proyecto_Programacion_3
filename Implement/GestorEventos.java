@@ -19,9 +19,7 @@ public class GestorEventos {
     }
 
     public void mostrar() {
-        System.out.println("\n================================");
-        System.out.println("       GESTOR DE EVENTOS");
-        System.out.println("================================");
+        System.out.println("\nGESTOR DE EVENTOS");
 
         System.out.println("\n--- SOLICITUDES PENDIENTES ---");
         pendientes.mostrar();
