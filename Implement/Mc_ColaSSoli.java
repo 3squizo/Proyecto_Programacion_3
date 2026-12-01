@@ -23,7 +23,6 @@ public class Mc_ColaSSoli {
         if (i < 0 || i >= n || c[i] == null) {
             return 0;
         }
-
         return c[i].nroElem();
     }
 
@@ -56,9 +55,9 @@ public class Mc_ColaSSoli {
         return true;
     }
 
-    public boolean llenar(int i, java.util.List<Solicitud> solicitudes) {
-        return i >= 0 && i < n && c[i] != null && c[i].llenar(solicitudes);
-    }
+    //public boolean llenar(int i, java.util.List<Solicitud> solicitudes) {
+    //    return i >= 0 && i < n && c[i] != null && c[i].llenar(solicitudes);
+    //}
 
     public void mostrar() {
         for (int i = 0; i < n; i++) {
