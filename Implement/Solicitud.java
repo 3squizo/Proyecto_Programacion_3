@@ -12,8 +12,7 @@ public class Solicitud {
         E = new Evento();
     }
 
-    public Solicitud(int id, String fechaSolicitud,
-                     String solicitante, Evento E, String estado) {
+    public Solicitud(int id, String fechaSolicitud, String solicitante, Evento E, String estado) {
         this.id = id;
         this.fechaSolicitud = fechaSolicitud;
         this.solicitante = solicitante;
