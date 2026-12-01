@@ -21,14 +21,10 @@ public final class PruebaReglasEvento {
     }
 
     private static void testTraslapeEstricto() {
-        assert ReglasEvento.seTraslapan(
-                LocalTime.of(9, 0), LocalTime.of(11, 0),
-                LocalTime.of(10, 0), LocalTime.of(12, 0));
+        assert ReglasEvento.seTraslapan(LocalTime.of(9, 0), LocalTime.of(11, 0), LocalTime.of(10, 0), LocalTime.of(12, 0));
         assert ReglasEvento.horasValidas(LocalTime.of(9, 0), LocalTime.of(10, 0));
         assert !ReglasEvento.horasValidas(LocalTime.of(10, 0), LocalTime.of(10, 0));
         assert !ReglasEvento.horasValidas(LocalTime.of(11, 0), LocalTime.of(10, 0));
-        assert !ReglasEvento.seTraslapan(
-                LocalTime.of(9, 0), LocalTime.of(10, 0),
-                LocalTime.of(10, 0), LocalTime.of(11, 0));
+        assert !ReglasEvento.seTraslapan(LocalTime.of(9, 0), LocalTime.of(10, 0), LocalTime.of(10, 0), LocalTime.of(11, 0));
     }
 }
