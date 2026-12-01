@@ -10,8 +10,7 @@ public class Responsable {
     public Responsable() {
     }
 
-    public Responsable(String ci, String nombre,
-                       String telefono, String cargo) {
+    public Responsable(String ci, String nombre, String telefono, String cargo) {
         this.ci = ci;
         this.nombre = nombre;
         this.telefono = telefono;
